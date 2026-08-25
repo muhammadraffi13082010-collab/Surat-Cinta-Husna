@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Surat Jujur Untukmu 💌</title>
+
+<style>
+
+/* =====================================================
+   DASAR
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #dff9fb, #c7ecef);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+    user-select: none;
+}
+
+
+/* =====================================================
+   AMPLOP PEMBUKA
+===================================================== */
+
+#layar-amplop {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #f4f5f7, #e8f8ff);
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity .7s ease;
+}
+
+.amplop {
+    font-size: 110px;
+    cursor: pointer;
+    animation: denyut 1.5s infinite;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,.15));
+}
+
+.teks-buka {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #7f8c8d;
+    font-weight: bold;
+    animation: kedip 1.5s infinite;
+}
+
+@keyframes denyut {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes kedip {
+    0%,100% {
+        opacity: .5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   PANDUAN — TIDAK AKAN HILANG
+===================================================== */
+
+#panduan {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(255,255,255,.95);
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    color: #34495e;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+
+    z-index: 9990;
+
+    white-space: nowrap;
+
+    animation:
+        panduanMasuk 1s ease,
+        panduanDenyut 2s ease-in-out infinite;
+}
+
+@keyframes panduanMasuk {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%,-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%,0);
+    }
+}
+
+@keyframes panduanDenyut {
+
+    0%,100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.03);
+    }
+}
+
+
+/* =====================================================
+   AWAN
+===================================================== */
+
+.wadah-awan {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.awan {
+    position: absolute;
+    background: #fff;
+    border-radius: 100px;
+    opacity: .85;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: jalanAwan linear infinite;
+}
+
+.awan::before,
+.awan::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.awan1 {
+    width: 120px;
+    height: 40px;
+    top: 10%;
+    left: -150px;
+    animation-duration: 25s;
+}
+
+.awan1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 15px;
+}
+
+.awan1::after {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    right: 15px;
+}
+
+.awan2 {
+    width: 180px;
+    height: 50px;
+    top: 23%;
+    left: -200px;
+    animation-duration: 35s;
+}
+
+.awan2::before {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 25px;
+}
+
+.awan2::after {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    right: 25px;
+}
+
+@keyframes jalanAwan {
+
+    0% {
+        left: -250px;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+
+/* =====================================================
+   KOTAK SURAT
+===================================================== */
+
+.kotak-surat {
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f3,
+            #ffffff
+        );
+
+    max-width: 450px;
+
+    margin: 90px auto 0;
+
+    padding: 40px 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(255,77,109,.15);
+
+    position: relative;
+
+    z-index: 10;
+
+    border:
+        2px dashed #ffb3c1;
+
+    min-height: 300px;
+
+    overflow: visible;
+}
+
+.kotak-surat::before {
+    content: '💕';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 20px;
+    opacity: .4;
+}
+
+.kotak-surat::after {
+    content: '💖';
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 20px;
+    opacity: .4;
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+p.isi {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.pengirim {
+    font-style: italic;
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 30px;
+    display: block;
+}
+
+
+/* =====================================================
+   HALAMAN
+===================================================== */
+
+.halaman {
+    display: none;
+}
+
+.halaman.aktif {
+    display: block;
+    animation: muncul .5s ease-in-out;
+}
+
+@keyframes muncul {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px)
+            scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   TOMBOL
+===================================================== */
+
+.pilihan {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+}
+
+.btn {
+
+    padding:
+        12px 25px;
+
+    font-size:
+        15px;
+
+    border:
+        none;
+
+    border-radius:
+        12px;
+
+    cursor:
+        pointer;
+
+    font-weight:
+        bold;
+
+    transition:
+        .2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-lanjut {
+    background: #34495e;
+    color: white;
+}
+
+.btn-mau {
+    background: #ff4d6d;
+    color: white;
+}
+
+.btn-enggak {
+    background: #7f8c8d;
+    color: white;
+    position: relative;
+    z-index: 99999;
+}
+
+
+/* =====================================================
+   PERTANYAAN INISIAL
+===================================================== */
+
+.judul-pertanyaan {
+
+    font-size: 20px;
+
+    color: #ff4d6d;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+}
+
+.pilihan-inisial {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.btn-inisial {
+
+    padding: 15px;
+
+    border:
+        2px solid #ffb3c1;
+
+    background: white;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: #34495e;
+
+    transition: .25s;
+}
+
+.btn-inisial:hover {
+
+    background: #ffe8ed;
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 5px 15px
+        rgba(255,77,109,.2);
+}
+
+
+/* =====================================================
+   KARTU NASEHAT
+===================================================== */
+
+.nasehat-kartu {
+
+    width: 100%;
+
+    padding: 20px;
+
+    margin: 15px 0 25px;
+
+    border-radius: 18px;
+
+    text-align: left;
+
+    box-shadow:
+        0 8px 20px
+        rgba(0,0,0,.12);
+
+    animation:
+        munculNasehat .6s ease;
+}
+
+.nasehat-kartu p {
+
+    margin: 10px 0 0;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+}
+
+.nomor-nasehat {
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+/* BIRU */
+
+.nasehat-kartu.biru {
+
+    background:
+        linear-gradient(
+            135deg,
+            #dff6ff,
+            #bde7ff
+        );
+
+    border:
+        2px solid #54a0ff;
+
+    color:
+        #164b72;
+}
+
+
+/* MERAH */
+
+.nasehat-kartu.merah {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe1e7,
+            #ffc1cd
+        );
+
+    border:
+        2px solid #ff4d6d;
+
+    color:
+        #7a1f32;
+}
+
+
+/* HIJAU */
+
+.nasehat-kartu.hijau {
+
+    background:
+        linear-gradient(
+            135deg,
+            #e0ffe8,
+            #b9f6c9
+        );
+
+    border:
+        2px solid #10ac84;
+
+    color:
+        #145c45;
+}
+
+@keyframes munculNasehat {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   LOVE BERENANG
+===================================================== */
+
+.kolam-love {
+
+    position:
+        absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 25vh;
+
+    z-index: 2;
+
+    overflow: hidden;
+
+    pointer-events:
+        none;
+}
+
+.love-berenang {
+
+    position:
+        absolute;
+
+    cursor:
+        pointer;
+
+    user-select:
+        none;
+
+    pointer-events:
+        auto;
+
+    bottom:
+        20px;
+
+    filter:
+        drop-shadow(
+            0 3px 5px
+            rgba(0,0,0,.15)
+        );
+
+    transition:
+        transform .2s;
+}
+
+
+/* =====================================================
+   EFEK
+===================================================== */
+
+.efek-pop,
+.efek-kembang-api,
+.partikel {
+
+    position:
+        fixed;
+
+    user-select:
+        none;
+
+    pointer-events:
+        none;
+
+    z-index:
+        999999;
+}
+
+.efek-kembang-api {
+
+    width:
+        7px;
+
+    height:
+        7px;
+
+    border-radius:
+        50%;
+}
+
+.partikel {
+    font-size:
+        18px;
+}
+
+
+/* =====================================================
+   BINTANG
+===================================================== */
+
+.bintang {
+
+    position:
+        fixed;
+
+    color:
+        white;
+
+    pointer-events:
+        none;
+
+    z-index:
+        0;
+
+    animation:
+        kelapKelip 2s infinite;
+}
+
+@keyframes kelapKelip {
+
+    0%,100% {
+        opacity: .2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:500px) {
+
+    .kotak-surat {
+
+        margin-top:
+            75px;
+
+        padding:
+            35px 20px;
+    }
+
+    h1 {
+        font-size:
+            20px;
+    }
+
+    p.isi {
+        font-size:
+            15px;
+    }
+
+    .amplop {
+        font-size:
+            90px;
+    }
+
+    #panduan {
+
+        font-size:
+            11px;
+
+        padding:
+            9px 13px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     AMPLOP
+===================================================== -->
+
+<div id="layar-amplop"
+     onclick="bukaAmplopSurat()">
+
+    <div class="amplop">
+        💌
+    </div>
+
+    <div class="teks-buka">
+        Ketuk surat untuk membuka 💌
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PANDUAN
+===================================================== -->
+
+<div id="panduan">
+
+    👆 Coba sentuh elemen-elemen
+    di halaman ini ✨
+
+</div>
+
+
+<!-- =====================================================
+     AWAN
+===================================================== -->
+
+<div class="wadah-awan">
+
+    <div class="awan awan1"
+         onclick="sentuhAwan(event)">
+    </div>
+
+    <div class="awan awan2"
+         onclick="sentuhAwan(event)">
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     KOTAK SURAT
+===================================================== -->
+
+<div class="kotak-surat">
+
+
+<!-- ================= HALAMAN 1 ================= -->
+
+<div class="halaman aktif"
+     id="hal1">
+
+    <h1>
+        Hai, buat mba mba sekretaris
+        di X-S dulu... 👋
+    </h1>
+
+    <p class="isi">
+
+        Ada sesuatu yang pengen aku
+        sampein ke kamu lewat website ini.
+
+        <br><br>
+
+        Tolong dibaca sampai akhir ya...
+        😁
+
+    </p>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="pindahHalaman(event,2)">
+
+        Baca Surat 💌
+
+    </button>
+
+</div>
+
+
+<!-- ================= HALAMAN 2 ================= -->
+
+<div class="halaman"
+     id="hal2">
+
+    <h1>
+        Mengenal Masa Lalu...
+    </h1>
+
+    <p class="isi">
+
+        Sebenarnya aku dulu pernah suka,
+        tapi sekarang keknya agak sakit hati
+        karena kamu juga banyak ngejer
+        laki-laki lain.
+
+    </p>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="pindahHalaman(event,3)">
+
+        Lanjut →
+
+    </button>
+
+</div>
+
+
+<!-- ================= HALAMAN 3 ================= -->
+
+<div class="halaman"
+     id="hal3">
+
+    <h1>
+        Jadi, Maksudku...
+    </h1>
+
+    <p class="isi">
+
+        Jadi aku mending berusaha untuk
+        mengurangi rasa ini sedikit demi sedikit.
+
+        <br><br>
+
+        <b>
+            Tapi sebelum lanjut...
+            aku mau nanya sesuatu 😁
+        </b>
+
+    </p>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="pindahHalaman(event,4)">
+
+        Ada Pertanyaan 👀
+
+    </button>
+
+</div>
+
+
+<!-- ================= PERTANYAAN ================= -->
+
+<div class="halaman"
+     id="hal4">
+
+    <div class="judul-pertanyaan">
+
+        Siapa yang paling kamu cinta
+        di sekolahmu? 👀❤️
+
+    </div>
+
+    <p class="isi">
+
+        Pilih salah satu inisial
+        di bawah ini hehe 😁
+
+    </p>
+
+    <div class="pilihan-inisial">
+
+        <button
+            class="btn-inisial"
+            onclick="jawabInisial(event,'N')">
+
+            1. Inisial N
+
+        </button>
+
+        <button
+            class="btn-inisial"
+            onclick="jawabInisial(event,'B')">
+
+            2. Inisial B
+
+        </button>
+
+        <button
+            class="btn-inisial"
+            onclick="jawabInisial(event,'F')">
+
+            3. Inisial F
+
+        </button>
+
+        <button
+            class="btn-inisial"
+            onclick="jawabInisial(event,'K')">
+
+            4. Inisial K
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PLOT TWIST ================= -->
+
+<div class="halaman"
+     id="hal5">
+
+    <h1>
+        Eits... 😭
+    </h1>
+
+    <p class="isi">
+
+        Jadi...
+
+        <br><br>
+
+        Dari keempat inisial tadi...
+
+        <br><br>
+
+        <b>
+            BUKAN MEREKA 😁🤣
+        </b>
+
+        <br><br>
+
+        Mereka cuma pilihan
+        buat bikin kamu penasaran.
+
+        <br><br>
+
+        <b>
+            Yang membuat surat ini
+            bukan salah satu dari mereka. 👀
+        </b>
+
+    </p>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="pindahHalaman(event,6)">
+
+        Terus siapa? 👀
+
+    </button>
+
+</div>
+
+
+<!-- ================= HALAMAN TEBAKAN ================= -->
+
+<div class="halaman"
+     id="hal6">
+
+    <h1>
+        Jadi... Mau Tebak? 🤭
+    </h1>
+
+    <p class="isi">
+
+        Aku sebenarnya mau kamu
+        nebak langsung lewat chat.
+
+        <br><br>
+
+        <b>
+            Mau ga nebak dengan cara
+            chat langsung tebakanmu?
+        </b>
+
+    </p>
+
+    <span class="pengirim">
+        — Dari salah satu teman dekatmu
+    </span>
+
+    <div class="pilihan">
+
+        <button
+            class="btn btn-mau"
+            onclick="terimaPesan(event)">
+
+            Mau 🥰
+
+        </button>
+
+        <button
+            class="btn btn-enggak"
+            id="btnTolak"
+            onmouseover="kabur(event)"
+            onclick="kabur(event)"
+            ontouchstart="kabur(event)">
+
+            Gak Mau ✌️
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= NASEHAT 1 ================= -->
+
+<div class="halaman"
+     id="halNasehat1">
+
+    <h1>
+        💌 Sedikit Nasehat Buat Kamu
+    </h1>
+
+    <p class="isi">
+
+        Sebelum semuanya selesai...
+
+        <br>
+
+        ada sedikit pesan yang mau
+        aku sampaikan.
+
+        <br><br>
+
+        Baca satu-satu ya 😁
+
+    </p>
+
+    <div class="nasehat-kartu biru">
+
+        <div class="nomor-nasehat">
+            💙 01
+        </div>
+
+        <p>
+
+            Jaga kesehatan kamu ya maniss,
+            masih muda jangan cinta-cintaan
+            terus 😭🤣,
+
+            <br><br>
+
+            rajinlah belajar,
+
+            <br>
+
+            benerin tuh tulisan wkwkwk 😂
+
+        </p>
+
+    </div>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="lanjutNasehat(event,2)">
+
+        Lanjut Nasehat →
+
+    </button>
+
+</div>
+
+
+<!-- ================= NASEHAT 2 ================= -->
+
+<div class="halaman"
+     id="halNasehat2">
+
+    <h1>
+        😇 Nasehat Kedua
+    </h1>
+
+    <div class="nasehat-kartu merah">
+
+        <div class="nomor-nasehat">
+            ❤️ 02
+        </div>
+
+        <p>
+
+            Semoga kita bisa dipersatukan...
+
+            <br><br>
+
+            mungkin nanti kalau udah jodoh mah
+            wkwkwk 😇❤️
+
+        </p>
+
+    </div>
+
+    <button
+        class="btn btn-lanjut"
+        onclick="lanjutNasehat(event,3)">
+
+        Masih ada satu lagi →
+
+    </button>
+
+</div>
+
+
+<!-- ================= NASEHAT 3 ================= -->
+
+<div class="halaman"
+     id="halNasehat3">
+
+    <h1>
+        💚 Yang Terakhir...
+    </h1>
+
+    <div class="nasehat-kartu hijau">
+
+        <div class="nomor-nasehat">
+            💚 03
+        </div>
+
+        <p>
+
+            Buatlah kedua orang tua bangga
+            dengan kesuksesan yang kita
+            buat nanti.
+
+            <br><br>
+
+            Semoga kita bisa menjadi orang
+            yang berhasil dan membahagiakan
+            mereka. 🤲🏻
+
+        </p>
+
+    </div>
+
+    <button
+        class="btn btn-mau"
+        onclick="selesaiNasehat(event)">
+
+        Selesai 💖
+
+    </button>
+
+</div>
+
+
+<!-- ================= ENDING ================= -->
+
+<div class="halaman"
+     id="halEnding">
+
+    <h1>
+        💌 Sampai Jumpa
+    </h1>
+
+    <p class="isi">
+
+        Kalau kamu sudah sampai sini...
+
+        <br><br>
+
+        berarti kamu berhasil membaca
+        surat ini sampai akhir 😁
+
+        <br><br>
+
+        Jangan lupa jaga kesehatan,
+        rajin belajar,
+
+        <br>
+
+        dan jangan lupa...
+
+        <br><br>
+
+        <b>
+            BENERIN TULISANMU WKWKWK 🤣
+        </b>
+
+        <br><br>
+
+        Semoga semua hal baik
+        menghampiri kita masing-masing. 🤲🏻
+
+    </p>
+
+    <div style="
+        font-size:35px;
+        animation:denyut 1s infinite;
+    ">
+
+        💖✨🌸✨💖
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- ================= LOVE ================= -->
+
+<div class="kolam-love"
+     id="kolamLove">
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   SISTEM SUARA
+===================================================== */
+
+let audioCtx = null;
+
+function siapkanAudio() {
+
+    if (!audioCtx) {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (AudioContext) {
+            audioCtx =
+                new AudioContext();
+        }
+    }
+
+    if (
+        audioCtx &&
+        audioCtx.state === "suspended"
+    ) {
+
+        audioCtx.resume();
+    }
+}
+
+
+document.addEventListener(
+    "click",
+    siapkanAudio
+);
+
+
+function buatSuaraLucu(tipe) {
+
+    siapkanAudio();
+
+    if (!audioCtx)
+        return;
+
+    const osc =
+        audioCtx.createOscillator();
+
+    const gain =
+        audioCtx.createGain();
+
+
+    if (tipe === "awan") {
+
+        osc.type =
+            "sine";
+
+        osc.frequency.setValueAtTime(
+            700,
+            audioCtx.currentTime
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            1100,
+            audioCtx.currentTime + .12
+        );
+
+    } else {
+
+        osc.type =
+            "triangle";
+
+        osc.frequency.setValueAtTime(
+            300,
+            audioCtx.currentTime
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            650,
+            audioCtx.currentTime + .12
+        );
+    }
+
+
+    gain.gain.setValueAtTime(
+        .12,
+        audioCtx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .01,
+        audioCtx.currentTime + .2
+    );
+
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    osc.stop(
+        audioCtx.currentTime + .2
+    );
+}
+
+
+/* =====================================================
+   BUKA AMPLOP
+===================================================== */
+
+function bukaAmplopSurat() {
+
+    siapkanAudio();
+
+    buatSuaraLucu("awan");
+
+    const layar =
+        document.getElementById(
+            "layar-amplop"
+        );
+
+    layar.style.opacity =
+        "0";
+
+    setTimeout(() => {
+
+        layar.style.display =
+            "none";
+
+    },700);
+}
+
+
+/* =====================================================
+   PINDAH HALAMAN
+===================================================== */
+
+function pindahHalaman(e, nomor) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("awan");
+
+    document
+        .querySelectorAll(".halaman")
+        .forEach(h =>
+            h.classList.remove("aktif")
+        );
+
+    const halaman =
+        document.getElementById(
+            "hal" + nomor
+        );
+
+    if (halaman)
+        halaman.classList.add("aktif");
+
+    hujanPartikel();
+}
+
+
+/* =====================================================
+   JAWAB PERTANYAAN
+===================================================== */
+
+function jawabInisial(e, pilihan) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("love");
+
+    ledakanEmoji(
+        e.clientX,
+        e.clientY
+    );
+
+    setTimeout(() => {
+
+        document
+            .querySelectorAll(".halaman")
+            .forEach(h =>
+                h.classList.remove("aktif")
+            );
+
+        document
+            .getElementById("hal5")
+            .classList.add("aktif");
+
+    },500);
+}
+
+
+/* =====================================================
+   TOMBOL MAU
+===================================================== */
+
+function terimaPesan(e) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("love");
+
+    for (
+        let i = 0;
+        i < 20;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            efekKembangApi(
+                Math.random() *
+                window.innerWidth,
+
+                Math.random() *
+                window.innerHeight
+            );
+
+        }, i * 100);
+    }
+
+
+    setTimeout(() => {
+
+        document
+            .querySelectorAll(".halaman")
+            .forEach(h =>
+                h.classList.remove("aktif")
+            );
+
+        document
+            .getElementById(
+                "halNasehat1"
+            )
+            .classList.add("aktif");
+
+    },1000);
+}
+
+
+/* =====================================================
+   NASEHAT
+===================================================== */
+
+function lanjutNasehat(e, nomor) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("love");
+
+    ledakanEmoji(
+        e.clientX,
+        e.clientY
+    );
+
+    setTimeout(() => {
+
+        document
+            .querySelectorAll(".halaman")
+            .forEach(h =>
+                h.classList.remove("aktif")
+            );
+
+        document
+            .getElementById(
+                "halNasehat" + nomor
+            )
+            .classList.add("aktif");
+
+    },300);
+}
+
+
+/* =====================================================
+   SELESAI
+===================================================== */
+
+function selesaiNasehat(e) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("love");
+
+    for (
+        let i = 0;
+        i < 35;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            efekKembangApi(
+                Math.random() *
+                window.innerWidth,
+
+                Math.random() *
+                window.innerHeight
+            );
+
+        }, i * 80);
+    }
+
+
+    setTimeout(() => {
+
+        document
+            .querySelectorAll(".halaman")
+            .forEach(h =>
+                h.classList.remove("aktif")
+            );
+
+        document
+            .getElementById(
+                "halEnding"
+            )
+            .classList.add("aktif");
+
+        hujanPartikel();
+
+    },1500);
+}
+
+
+/* =====================================================
+   TOMBOL GAK MAU KABUR
+===================================================== */
+
+function kabur(e) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("awan");
+
+    const tombol =
+        document.getElementById(
+            "btnTolak"
+        );
+
+    const maxX =
+        window.innerWidth -
+        tombol.offsetWidth -
+        20;
+
+    const maxY =
+        window.innerHeight -
+        tombol.offsetHeight -
+        20;
+
+
+    tombol.style.position =
+        "fixed";
+
+    tombol.style.left =
+        Math.max(
+            10,
+            Math.random() *
+            maxX
+        ) + "px";
+
+    tombol.style.top =
+        Math.max(
+            10,
+            Math.random() *
+            maxY
+        ) + "px";
+
+
+    buatEfekPop(
+        e.clientX,
+        e.clientY,
+        "😂"
+    );
+}
+
+
+/* =====================================================
+   KEMBANG API
+===================================================== */
+
+function efekKembangApi(x,y) {
+
+    const warna = [
+
+        "#ff4d6d",
+        "#ff758f",
+        "#ff85a1",
+        "#f7d794",
+        "#54a0ff",
+        "#5f27cd",
+        "#10ac84",
+        "#ff9ff3",
+        "#00cec9"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 35;
+        i++
+    ) {
+
+        const partikel =
+            document.createElement(
+                "div"
+            );
+
+        partikel.className =
+            "efek-kembang-api";
+
+        partikel.style.backgroundColor =
+            warna[
+                Math.floor(
+                    Math.random() *
+                    warna.length
+                )
+            ];
+
+        partikel.style.left =
+            x + "px";
+
+        partikel.style.top =
+            y + "px";
+
+
+        const sudut =
+            Math.random() *
+            Math.PI * 2;
+
+        const jarak =
+            Math.random() *
+            150 + 30;
+
+        const dx =
+            Math.cos(sudut) *
+            jarak;
+
+        const dy =
+            Math.sin(sudut) *
+            jarak;
+
+
+        partikel.animate(
+
+            [
+                {
+                    transform:
+                        "translate(0,0) scale(1)",
+                    opacity: 1
+                },
+
+                {
+                    transform:
+                        `translate(${dx}px,${dy}px) scale(.1)`,
+                    opacity: 0
+                }
+
+            ],
+
+            {
+                duration: 900,
+                easing: "ease-out"
+            }
+        );
+
+
+        document.body.appendChild(
+            partikel
+        );
+
+        setTimeout(
+            () => partikel.remove(),
+            900
+        );
+    }
+}
+
+
+/* =====================================================
+   LEDAKAN EMOJI
+===================================================== */
+
+function ledakanEmoji(x,y) {
+
+    const emoji = [
+
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "✨",
+        "🌸",
+        "⭐",
+        "🥰",
+        "💫",
+        "💝"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 20;
+        i++
+    ) {
+
+        const el =
+            document.createElement(
+                "div"
+            );
+
+        el.className =
+            "efek-pop";
+
+        el.innerHTML =
+            emoji[
+                Math.floor(
+                    Math.random() *
+                    emoji.length
+                )
+            ];
+
+        el.style.left =
+            x + "px";
+
+        el.style.top =
+            y + "px";
+
+        el.style.fontSize =
+            (Math.random()*15+15)
+            + "px";
+
+
+        const dx =
+            (Math.random()-.5)*200;
+
+        const dy =
+            -(Math.random()*180+50);
+
+
+        el.animate(
+
+            [
+                {
+                    transform:
+                        "translate(0,0) scale(1)",
+                    opacity: 1
+                },
+
+                {
+                    transform:
+                        `translate(${dx}px,${dy}px) scale(.3)`,
+                    opacity: 0
+                }
+
+            ],
+
+            {
+                duration: 1200,
+                easing: "ease-out"
+            }
+        );
+
+
+        document.body.appendChild(
+            el
+        );
+
+        setTimeout(
+            () => el.remove(),
+            1200
+        );
+    }
+}
+
+
+/* =====================================================
+   POP
+===================================================== */
+
+function buatEfekPop(x,y,emoji) {
+
+    const el =
+        document.createElement(
+            "div"
+        );
+
+    el.className =
+        "efek-pop";
+
+    el.innerHTML =
+        emoji;
+
+    el.style.left =
+        x + "px";
+
+    el.style.top =
+        y + "px";
+
+    el.style.fontSize =
+        "25px";
+
+
+    el.animate(
+
+        [
+            {
+                transform:
+                    "translate(0,0) scale(1)",
+                opacity: 1
+            },
+
+            {
+                transform:
+                    "translate(0,-60px) scale(1.5)",
+                opacity: 0
+            }
+
+        ],
+
+        {
+            duration: 600
+        }
+    );
+
+
+    document.body.appendChild(
+        el
+    );
+
+    setTimeout(
+        () => el.remove(),
+        600
+    );
+}
+
+
+/* =====================================================
+   AWAN
+===================================================== */
+
+function sentuhAwan(e) {
+
+    e.stopPropagation();
+
+    siapkanAudio();
+
+    buatSuaraLucu("awan");
+
+    buatEfekPop(
+        e.clientX,
+        e.clientY,
+        "🌸"
+    );
+
+    ledakanEmoji(
+        e.clientX,
+        e.clientY
+    );
+}
+
+
+/* =====================================================
+   LOVE BERENANG
+===================================================== */
+
+const loveEmojis = [
+
+    "❤️",
+    "💖",
+    "💕",
+    "💝",
+    "💗",
+    "💓",
+    "💞"
+
+];
+
+const kolam =
+    document.getElementById(
+        "kolamLove"
+    );
+
+
+function buatLoveBerenang() {
+
+    const el =
+        document.createElement(
+            "div"
+        );
+
+    el.className =
+        "love-berenang";
+
+    el.innerHTML =
+        loveEmojis[
+            Math.floor(
+                Math.random() *
+                loveEmojis.length
+            )
+        ];
+
+
+    let kanan =
+        Math.random() > .5;
+
+    let posisi =
+        kanan
+            ? -60
+            : window.innerWidth + 60;
+
+
+    const kecepatan =
+        Math.random()*1.5+.7;
+
+    const tinggi =
+        Math.random() *
+        (kolam.clientHeight-40)+10;
+
+
+    el.style.bottom =
+        tinggi+"px";
+
+    el.style.fontSize =
+        (Math.random()*15+22)+"px";
+
+
+    el.addEventListener(
+        "click",
+        function(e) {
+
+            e.stopPropagation();
+
+            siapkanAudio();
+
+            buatSuaraLucu("love");
+
+            buatEfekPop(
+                e.clientX,
+                e.clientY,
+                "✨"
+            );
+
+            ledakanEmoji(
+                e.clientX,
+                e.clientY
+            );
+
+            el.style.transform =
+                "scale(1.5)";
+
+            setTimeout(
+                () =>
+                    el.style.transform =
+                        "scale(1)",
+                200
+            );
+
+        }
+    );
+
+
+    kolam.appendChild(
+        el
+    );
+
+
+    function bergerak() {
+
+        if (kanan)
+            posisi += kecepatan;
+        else
+            posisi -= kecepatan;
+
+
+        el.style.left =
+            posisi+"px";
+
+
+        if (
+            kanan &&
+            posisi >
+            window.innerWidth + 70
+        ) {
+
+            el.remove();
+            return;
+        }
+
+
+        if (
+            !kanan &&
+            posisi < -70
+        ) {
+
+            el.remove();
+            return;
+        }
+
+
+        requestAnimationFrame(
+            bergerak
+        );
+    }
+
+
+    bergerak();
+}
+
+
+setInterval(
+    buatLoveBerenang,
+    1600
+);
+
+
+for (
+    let i = 0;
+    i < 8;
+    i++
+) {
+
+    setTimeout(
+        buatLoveBerenang,
+        i * 400
+    );
+}
+
+
+/* =====================================================
+   HUJAN PARTIKEL
+===================================================== */
+
+function hujanPartikel() {
+
+    const emoji = [
+
+        "✨",
+        "💖",
+        "🌸",
+        "⭐",
+        "💕",
+        "💫"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 25;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            const el =
+                document.createElement(
+                    "div"
+                );
+
+            el.className =
+                "partikel";
+
+            el.innerHTML =
+                emoji[
+                    Math.floor(
+                        Math.random() *
+                        emoji.length
+                    )
+                ];
+
+            el.style.left =
+                Math.random() *
+                window.innerWidth +
+                "px";
+
+            el.style.top =
+                "-30px";
+
+
+            el.animate(
+
+                [
+                    {
+                        transform:
+                            "translateY(0) rotate(0deg)",
+                        opacity: 1
+                    },
+
+                    {
+                        transform:
+                            `translateY(${window.innerHeight+80}px) rotate(360deg)`,
+                        opacity: 0
+                    }
+
+                ],
+
+                {
+                    duration:
+                        Math.random()*2500+2000,
+
+                    easing:
+                        "linear"
+                }
+            );
+
+
+            document.body.appendChild(
+                el
+            );
+
+
+            setTimeout(
+                () => el.remove(),
+                5000
+            );
+
+        }, i * 100);
+    }
+}
+
+
+/* =====================================================
+   BINTANG LATAR
+===================================================== */
+
+function buatBintang() {
+
+    const b =
+        document.createElement(
+            "div"
+        );
+
+    b.className =
+        "bintang";
+
+    b.innerHTML =
+        "✦";
+
+    b.style.left =
+        Math.random() *
+        window.innerWidth +
+        "px";
+
+    b.style.top =
+        Math.random() *
+        window.innerHeight +
+        "px";
+
+    b.style.fontSize =
+        (Math.random()*12+8)
+        + "px";
+
+    b.style.animationDelay =
+        Math.random()*2 +
+        "s";
+
+
+    document.body.appendChild(
+        b
+    );
+}
+
+
+for (
+    let i = 0;
+    i < 40;
+    i++
+) {
+
+    buatBintang();
+}
+
+
+/* =====================================================
+   KLIK AREA KOSONG
+===================================================== */
+
+document.body.addEventListener(
+    "click",
+    function(e) {
+
+        const layar =
+            document.getElementById(
+                "layar-amplop"
+            );
+
+
+        if (
+            layar.style.display !==
+            "none"
+        )
+            return;
+
+
+        if (
+            !e.target.closest(
+                ".kotak-surat"
+            ) &&
+            !e.target.closest(
+                ".awan"
+            ) &&
+            !e.target.closest(
+                ".love-berenang"
+            )
+        ) {
+
+            efekKembangApi(
+                e.clientX,
+                e.clientY
+            );
+
+            if (
+                Math.random() > .4
+            ) {
+
+                buatSuaraLucu(
+                    "awan"
+                );
+            }
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
